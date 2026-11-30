@@ -13,7 +13,8 @@ Zed support for [avenger-sql](https://github.com/jonmmease/avenger), the SQL of 
   regex functions, the values of date, time, and range literals, and JSON;
 - indentation as you type, in the formatter's style;
 - run arrows in the gutter on each query and table, which open `avenger view` on the statement
-  or debug it, and at the top of a Quarto 2 document, which previews it with q2;
+  or debug it, on the first statement of a script of several queries, which opens it on the whole
+  file, and at the top of a Quarto 2 document, which previews it with q2;
 - the debugger, `avenger dap`, which stops at a query's stages, with breakpoints on its `|>` lines
   and the rows of each stop in Zed's debugger and in the viewer's window;
 - the language server, `avenger lsp`, for Avenger SQL and the cells of Avenger Quarto: diagnostics,
@@ -94,9 +95,11 @@ Return indents the new line as the formatter's style lays out pipe syntax, Googl
 
 Each statement of a script that has rows takes a run arrow in the gutter: each query, and each statement that makes a table, also in the `{avenger-sql}` cells of an Avenger Quarto document. A click on an arrow opens a menu of **Run** and **Debug**, since the arrows' task has a debug scenario (see [Debugging](#debugging)). **Run** opens `avenger view` on the statement at the arrow's line, a window that reloads as the project's files change:
 
-- the last query of a chart script, or of a cell, shows the chart, live, or the table of its result;
-- another query shows its rows;
-- a statement of a data script that makes a table, such as `LOAD DATA` or `CREATE VIEW`, shows the table's rows.
+- a query of a chart script, or the last query of a cell, shows its chart, live, or the table of its result, with the queries of its file that change it and that it changes, one under the other in a window that scrolls: a chart shows with the slider and the brush that filter it, and a chart with a brush shows with the charts that its brush filters;
+- a query that no other changes and that changes no other shows alone, and so does a query of a cell before the cell's last;
+- a statement that makes a table, such as `LOAD DATA` or `CREATE VIEW`, shows the table's rows.
+
+A chart script of two queries or more has the arrow of its whole file on its first statement. **Run** there opens `avenger view` on the file alone, which shows every query of the script. A first statement without rows, such as a `DECLARE`, takes the arrow alone. A first statement with rows has one arrow of two tasks, the statement and the whole file, since Zed keeps one arrow in a row. A cell of a document is a script of its own for the arrows, so a cell of two queries or more has the arrow too, which opens every cell of its document.
 
 Each file has one window: a Run from another arrow of the same file replaces it. The task saves the open buffers first, and the window reloads when files are saved, so Zed's autosave makes it follow the text as it changes:
 
@@ -104,7 +107,7 @@ Each file has one window: a Run from another arrow of the same file replaces it.
 { "autosave": { "after_delay": { "milliseconds": 500 } } }
 ```
 
-The arrows' task runs `avenger` from `PATH`. A project replaces it in its `.zed/tasks.json` with a task of the tag `avenger-view`, as an avenger checkout does to run its `target/release/avenger`:
+The arrows' tasks run `avenger` from `PATH`. A project replaces them in its `.zed/tasks.json` with tasks of the tags `avenger-view`, for a statement, and `avenger-view-file`, for a whole file, whose argument is `$ZED_FILE` alone. An avenger checkout does so to run its `target/release/avenger`:
 
 ```json
 [

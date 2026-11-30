@@ -105,14 +105,15 @@ for (const language of found) {
 
 // Run arrows: each tag of a language's runnables.scm has a task of that language's tasks.json, which
 // runs what the tag is for, one terminal for each file that a second run replaces: Avenger SQL's
-// arrows open `avenger view` on the statement at the arrow's line, and Avenger Quarto's arrow
-// previews the document with q2. A server such as q2's preview never exits, and a task that can't
+// arrows open `avenger view` on the statement at the arrow's line, or on the file alone from the
+// arrow at its top, and Avenger Quarto's arrow previews the document with q2. A server such as q2's preview never exits, and a task that can't
 // run concurrently would wait for it, so a second click replaces the running one.
 const TASKS = {
   "avenger-view": { command: "avenger", args: ["view", "$ZED_FILE:$ZED_ROW"] },
+  "avenger-view-file": { command: "avenger", args: ["view", "$ZED_FILE"] },
   "quarto2-preview": { command: "q2", args: ["preview", "--static", "$ZED_FILE"] },
 };
-const runnables = { "avenger-sql": ["avenger-view"], "avenger-quarto": ["quarto2-preview"] };
+const runnables = { "avenger-sql": ["avenger-view", "avenger-view-file"], "avenger-quarto": ["quarto2-preview"] };
 for (const [language, expected] of Object.entries(runnables)) {
   const tags = [...new Set([...read(`languages/${language}/runnables.scm`).matchAll(/#set! tag ([A-Za-z0-9_-]+)/g)].map(m => m[1]))];
   const tasks = JSON.parse(read(`languages/${language}/tasks.json`));

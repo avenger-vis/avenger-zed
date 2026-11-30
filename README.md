@@ -95,8 +95,8 @@ Return indents the new line as the formatter's style lays out pipe syntax, Googl
 
 Each statement of a script that has rows takes a run arrow in the gutter: each query, and each statement that makes a table, also in the `{avenger-sql}` cells of an Avenger Quarto document. A click on an arrow opens a menu of **Run** and **Debug**, since the arrows' task has a debug scenario (see [Debugging](#debugging)). **Run** opens `avenger view` on the statement at the arrow's line, a window that reloads as the project's files change:
 
-- a query of a chart script, or the last query of a cell, shows its chart, live, or the table of its result, with the queries of its file that share its selections and its variables, one under the other in a window that scrolls: a slider in one query moves the charts of the others, and a brush in one chart filters the others;
-- a query that shares nothing shows alone, and so does a query of a cell before the cell's last;
+- a query of a chart script, or the last query of a cell, shows its chart, live, or the table of its result, with the queries of its file that change it and that it changes, one under the other in a window that scrolls: a chart shows with the slider and the brush that filter it, and a chart with a brush shows with the charts that its brush filters;
+- a query that no other changes and that changes no other shows alone, and so does a query of a cell before the cell's last;
 - a statement that makes a table, such as `LOAD DATA` or `CREATE VIEW`, shows the table's rows.
 
 A chart script of two queries or more has the arrow of its whole file on its first statement. **Run** there opens `avenger view` on the file alone, which shows every query of the script. A first statement without rows, such as a `DECLARE`, takes the arrow alone. A first statement with rows has one arrow of two tasks, the statement and the whole file, since Zed keeps one arrow in a row. A cell of a document is a script of its own for the arrows, so a cell of two queries or more has the arrow too, which opens every cell of its document.

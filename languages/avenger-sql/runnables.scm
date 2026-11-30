@@ -1,7 +1,7 @@
 ; A run arrow on each top-level statement of a script that has rows: a query, or a statement that
 ; makes a table. Its task opens `avenger view` on the statement at the arrow's line, which shows
-; a query with the queries of its file that share its selections and its variables, or the table
-; that a statement makes. A module's statements and a function's body take none.
+; a query with the queries of its file that change it and that it changes, or the table that a
+; statement makes. A module's statements and a function's body take none.
 
 ((script
   [

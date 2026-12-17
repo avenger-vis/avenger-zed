@@ -26,3 +26,12 @@ CREATE VIEW recent AS (
     FROM orders
     |> WHERE day > DATE '2025-01-01'
 );
+
+FROM orders
+|> CASE
+       WHEN total > 0 THEN (
+           |> WHERE paid
+           |> IF TRUE THEN ()
+       )
+       ELSE ()
+   END;

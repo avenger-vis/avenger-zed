@@ -1,5 +1,5 @@
 ; Indentation as you type, with the patterns of config.toml. A bracket's lines go one unit deeper than
-; the line that opens it, and so do a CASE's lines, with its END back. Pipe operators take no range:
+; the line that opens it, and so do a CASE's lines, with its END back. Most pipe operators take no range.
 ; a range ends at its node's last token, so a new line after an operator's last item would go back
 ; to the `|>`, where the next item goes. config.toml's patterns indent after an open operator and
 ; send a `|>` back to the start of its query.
@@ -46,10 +46,19 @@
   (window_spec)
   (array_expr)
   (subscript_expr)
+  (subpipeline)
+  (with_expr)
 ] @indent
 
 (case_expr
   "END" @end) @indent
+
+(pipe_case
+  "END" @end) @indent
+
+(subpipeline
+  . "("
+  . (_) @start.query)
 
 ; The start of each query, where a `|>` goes back to.
 (query) @start.query

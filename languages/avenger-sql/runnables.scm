@@ -27,6 +27,8 @@
     (create_schema_stmt)
     (declare_stmt)
     (import_stmt)
+    (import_stylesheet_stmt)
+    (create_event_stream_stmt)
     (set_stmt)
   ] @run
   (query)

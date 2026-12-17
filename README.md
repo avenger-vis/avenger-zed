@@ -2,7 +2,7 @@
 
 Zed support for [avenger-sql](https://github.com/jonmmease/avenger), the SQL of Avenger's charts:
 
-- scripts (`.av.sql`) and modules (`.av.sqlm`) open as **Avenger SQL**, and ```` ```avenger-sql ````
+- scripts and modules (`.av.sql`) open as **Avenger SQL**, and ```` ```avenger-sql ````
   fences in Markdown take its highlighting;
 - Quarto 2 documents with avenger cells (`.av.qmd`) open as **Avenger Quarto**, on Quarto 2's own
   grammar of Quarto Markdown, with Quarto 2's language server beside avenger's;

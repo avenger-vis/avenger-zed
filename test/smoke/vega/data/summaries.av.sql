@@ -1,5 +1,5 @@
 -- Summaries of the datasets, through a step that the charts do not see.
-CREATE TEMP TABLE heavy AS (
+CREATE TABLE heavy AS (
   FROM vega_datasets.cars
   |> WHERE Weight_in_lbs > 3000
 );

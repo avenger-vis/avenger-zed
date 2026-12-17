@@ -41,7 +41,7 @@ Run them before a release, with the Zed version and the platform in the release'
 2. **Reserved words.** In `reserved.av.sql`, the `where` of `FROM where` has no color, where the
    wasm reserved-word bug of Tree-sitter 0.26.3 to 0.26.7 would read it as a table, in the type
    color, and `range` before `=>` has the parameter color.
-3. **File association.** `scatter.av.sql` and `helpers.av.sqlm` open as Avenger SQL (the status
+3. **File association.** `scatter.av.sql` and `helpers.av.sql` open as Avenger SQL (the status
    bar's language), and `plain.sql` does not.
 4. **Semantic tokens.** With `"semantic_tokens": "combined"`, the server's tokens draw over the
    Tree-sitter colors, except in the strings that an injection colors:
@@ -81,14 +81,14 @@ Run them before a release, with the Zed version and the platform in the release'
      `UNBOUNDED` as a built-in constant, over the special string color of the value.
    - `NUMERIC '1.25'` shows its value as a number, and `JSON '{"a": [1, 2]}'` Zed's JSON colors.
 8. **Run arrows.** With `avenger` on `PATH`, open `test/smoke/vega/` as a project:
-   - In `charts/heavy.av.sql`, the `CREATE TEMP TABLE`, the earlier query, and the chart's query
+   - In `charts/heavy.av.sql`, the `CREATE TABLE`, the earlier query, and the chart's query
      take arrows, and the `DECLARE` doesn't. In `data/vega_datasets.av.sql`, the external table and
-     the `LOAD DATA` take arrows, and `CREATE SCHEMA` doesn't. `modules/weather.av.sqlm` has none.
+     the `LOAD DATA` take arrows, and `CREATE SCHEMA` doesn't. `modules/weather.av.sql` has none.
    - A click on an arrow opens a menu of Run and Debug. Run from the chart's arrow opens the
      window in front, with the chart, and its title names the statement. Run from the earlier
      query's arrow replaces the window with its rows.
    - Run from the arrow of `CREATE VIEW wet_days` in `data/summaries.av.sql` shows the view's
-     rows, with its columns' types and its row count. The arrow of `CREATE TEMP TABLE heavy` there
+     rows, with its columns' types and its row count. The arrow of `CREATE TABLE heavy` there
      shows the error of a data script's temporary table.
    - An edit of the chart's query, saved, reloads the window, which keeps its statement.
 9. **Indentation.** In a new `.av.sql` file of `test/smoke/`, with `avenger lsp` of avenger's

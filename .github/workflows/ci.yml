@@ -25,7 +25,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: avenger-vis/tree-sitter-avenger-sql
-          ref: 2e2af7fad488fdacb8e809334b5f46bf83f21406
+          ref: e279ece88574312ad0d4c198d822f57804cad021
           path: tree-sitter-avenger-sql
 
       - name: Check out the pinned Typst grammar

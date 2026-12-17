@@ -12,4 +12,12 @@ FROM UNNEST([STRUCT('a1' AS s, DATE '2024-05-07' AS d, 0.25 AS share)])
   DATETIME '2024-05-07T12:30:00' AS civil,
   RANGE<DATE> '[2024-01-01, UNBOUNDED)' AS span,
   NUMERIC '1.25' AS exact,
-  JSON '{"a": [1, 2]}' AS doc
+  JSON '{"a": [1, 2]}' AS doc;
+CREATE TABLE FUNCTION repeat_rows(src ANY TABLE, times COLUMN<INT64> OF src)
+RETURNS TABLE<src.*> LANGUAGE js AS r"""
+  const sourceRows = [];
+  for (let i = 0; i < src.rows; ++i) {
+    for (let j = 0n; j < times.get(i); ++j) sourceRows.push(i);
+  }
+  return {sourceRows};
+""";

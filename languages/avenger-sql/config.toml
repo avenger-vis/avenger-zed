@@ -2,7 +2,7 @@ name = "Avenger SQL"
 grammar = "avenger_sql"
 # `avenger-sql` makes a Markdown fence ```avenger-sql resolve to this language: Zed matches an
 # injected language by its exact name or file suffix.
-path_suffixes = ["av.sql", "av.sqlm", "avenger-sql"]
+path_suffixes = ["av.sql", "avenger-sql"]
 line_comments = ["-- "]
 block_comment = { start = "/*", prefix = "", end = "*/", tab_size = 0 }
 # The unit of the formatter's style, Google's layout of pipe syntax. With another unit, the

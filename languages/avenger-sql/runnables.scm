@@ -22,6 +22,8 @@
 ((script
   .
   [
+    (create_event_stream_stmt)
+    (import_stylesheet_stmt)
     (create_constant_stmt)
     (create_function_stmt)
     (create_schema_stmt)

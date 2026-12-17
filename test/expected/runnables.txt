@@ -1,9 +1,10 @@
-helpers.av.sqlm: none
+helpers.av.sql: none
 indent.av.sql: 3, 25
 injections.av.sql: 4
 linked.av.sql: 4, 6, 9, 13
 reserved.av.sql: 6, 6, 9
 scatter.av.sql: 2
+streams.av.sql: none
 typst.av.sql: 3
 vega/charts/faceted.av.sql: 3
 vega/charts/heavy.av.sql: 2, 4, 9, 12
@@ -14,5 +15,5 @@ vega/charts/weather/warm-days.av.sql: 4
 vega/data/regions.av.sql: 2
 vega/data/summaries.av.sql: 2, 7, 12
 vega/data/vega_datasets.av.sql: 4, 7
-vega/modules/weather.av.sqlm: none
+vega/modules/weather.av.sql: none
 vega/report.av.qmd: 1

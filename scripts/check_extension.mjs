@@ -71,7 +71,7 @@ for (const grammar of pinned) {
 }
 const sql = read("languages/avenger-sql/config.toml");
 for (const expected of [
-  'path_suffixes = ["av.sql", "av.sqlm", "avenger-sql"]',
+  'path_suffixes = ["av.sql", "avenger-sql"]',
   'line_comments = ["-- "]',
   "tab_size = 4",
   "hard_tabs = false",

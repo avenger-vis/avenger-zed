@@ -138,7 +138,7 @@ for (const [language, expected] of Object.entries(runnables)) {
 // whitespace and reads `(?i)` as the `i` flag. The patterns use `\s` for every space they match.
 const indents = read("languages/avenger-sql/indents.scm");
 assert(indents.includes("@start.query"), "indents.scm must capture the starts of queries as @start.query");
-assert(!/\(pipe_[a-z_]+[\s\S]*?\)\s*@indent/.test(indents), "indents.scm must give pipe operators no range");
+assert(!/\(pipe_(?!case\b)[a-z_]+[\s\S]*?\)\s*@indent/.test(indents), "indents.scm must only give pipe CASE an indentation range");
 assert(
   !/"[)\]]" @end/.test(indents),
   "indents.scm must leave a bracket's closer at its contents' depth, for the server's deletion to correct",

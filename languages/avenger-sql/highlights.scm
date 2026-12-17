@@ -116,6 +116,7 @@
   "<<"
   ">>"
   "=>"
+  "->"
   "|>"
   "$"
   ".*"
@@ -152,6 +153,9 @@
 (alias
   (name) @variable)
 
+(with_binding
+  (name) @variable)
+
 (pipe_as
   (name) @variable)
 
@@ -172,6 +176,9 @@
 
 (declare_stmt
   (name) @variable)
+
+(create_event_stream_stmt
+  (name) @type)
 
 (pattern_definition
   (name) @variable)
@@ -201,6 +208,9 @@
 (parameter
   (name) @variable.parameter)
 
+(lambda_arg
+  (name) @variable.parameter)
+
 (option_entry
   (name) @property)
 
@@ -213,6 +223,10 @@
 
 (field_expr
   (name_ref) @property)
+
+; A bare path before a parenthesized function name.
+(call_expr . receiver: (name_ref) @variable)
+(call_expr (name_ref) . (name_ref) @property)
 
 (name_list
   (name_ref) @variable)
@@ -228,6 +242,9 @@
 
 (rename_item
   (name_ref) @variable)
+
+(lambda_arg
+  name: (name_ref) @variable.parameter)
 
 (named_arg
   (name_ref) @variable.parameter)
@@ -371,6 +388,7 @@
   (interval_expr (path_expr (path . (name_ref) @variable)))
   (is_distinct_expr (path_expr (path . (name_ref) @variable)))
   (is_expr (path_expr (path . (name_ref) @variable)))
+  (lambda_arg (path_expr (path . (name_ref) @variable)))
   (like_expr (path_expr (path . (name_ref) @variable)))
   (limit_offset (path_expr (path . (name_ref) @variable)))
   (measure (path_expr (path . (name_ref) @variable)))
@@ -384,6 +402,7 @@
   (pattern_definition (path_expr (path . (name_ref) @variable)))
   (pipe_if (path_expr (path . (name_ref) @variable)))
   (pipe_limit (path_expr (path . (name_ref) @variable)))
+  (pipe_when (path_expr (path . (name_ref) @variable)))
   (pipe_where (path_expr (path . (name_ref) @variable)))
   (pivot_clause (path_expr (path . (name_ref) @variable)))
   (prefix_expr (path_expr (path . (name_ref) @variable)))
@@ -399,6 +418,8 @@
   (time_zone (path_expr (path . (name_ref) @variable)))
   (tuple_expr (path_expr (path . (name_ref) @variable)))
   (when_clause (path_expr (path . (name_ref) @variable)))
+  (with_binding (path_expr (path . (name_ref) @variable)))
+  (with_expr (path_expr (path . (name_ref) @variable)))
 ]
 ; end generated
 
@@ -464,6 +485,7 @@
   "ELSE"
   "ELSEIF"
   "END"
+  "EVENT"
   "EXCEPT"
   "EXCLUDE"
   "EXISTS"
@@ -524,6 +546,7 @@
   "PARTITION"
   "PAST"
   "PATTERN"
+  "PER"
   "PERCENT"
   "PIVOT"
   "PRECEDING"
@@ -547,16 +570,17 @@
   "SETS"
   "SKIP"
   "SOME"
+  "STREAM"
   "STRICT"
   "STRUCT"
+  "STYLESHEET"
   "TABLE"
   "TABLESAMPLE"
-  "TEMP"
-  "TEMPORARY"
   "THEN"
   "TIME"
   "TIMESTAMP"
   "TO"
+  "TOOL"
   "TYPE"
   "UNBOUNDED"
   "UNION"

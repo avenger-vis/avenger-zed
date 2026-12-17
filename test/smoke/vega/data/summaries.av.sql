@@ -1,11 +1,11 @@
--- Summaries of the datasets, through a step that the charts do not see.
-CREATE TEMP TABLE heavy AS (
+-- Summaries of the datasets.
+CREATE TABLE large_cars AS (
   FROM vega_datasets.cars
   |> WHERE Weight_in_lbs > 3000
 );
 
 CREATE TABLE heavy_by_origin AS (
-  FROM heavy
+  FROM large_cars
   |> AGGREGATE COUNT(*) AS cars GROUP BY Origin
 );
 

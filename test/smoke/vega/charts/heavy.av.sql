@@ -1,9 +1,9 @@
--- Several statements with rows: a temporary table, an earlier query, and the chart.
+-- Several statements with rows: a local table, an earlier query, and the chart.
 DECLARE min_weight INT64 DEFAULT 3000;
 
-CREATE TEMP TABLE heavy AS (
+CREATE TABLE heavy AS (
   FROM vega_datasets.cars
-  |> WHERE Weight_in_lbs > min_weight
+  |> CASE WHEN min_weight IS NOT NULL THEN (|> WHERE Weight_in_lbs > min_weight) END
 );
 
 FROM heavy

@@ -18,6 +18,7 @@
   (extract_expr)
   (from_files)
   (function_body)
+  (generic_list)
   (grouping_empty)
   (grouping_sets)
   (in_list)

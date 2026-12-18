@@ -1,5 +1,5 @@
 helpers.av.sqlm: none
-indent.av.sql: 3, 3, 25, 30
+indent.av.sql: 3, 3, 25, 30, 40
 injections.av.sql: 4
 linked.av.sql: 4, 6, 9, 13
 reserved.av.sql: 6, 6, 9

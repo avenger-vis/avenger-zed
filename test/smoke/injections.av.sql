@@ -21,3 +21,12 @@ RETURNS TABLE<src.*> LANGUAGE js AS r"""
   }
   return {sourceRows};
 """;
+
+CREATE TABLE FUNCTION first_day<T: DATE | TIMESTAMP>(
+  src ANY TABLE, stamp COLUMN<T> OF src
+) AS (
+  FROM src
+  |> IF T IS TIMESTAMP THEN (|> SELECT DATE(stamp) AS day)
+     ELSE (|> SELECT stamp AS day)
+  |> ORDER BY day |> LIMIT 1
+);

@@ -19,6 +19,8 @@
   (extract_expr)
   (from_files)
   (function_body)
+  (alias_param_list)
+  (type_args)
   (generic_list)
   (grouping_empty)
   (grouping_sets)

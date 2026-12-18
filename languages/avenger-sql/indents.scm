@@ -12,6 +12,7 @@
 ; Each node that holds a pair of parentheses or square brackets.
 [
   (arg_list)
+  (braced_fields)
   (cast_expr)
   (column_list)
   (cube)

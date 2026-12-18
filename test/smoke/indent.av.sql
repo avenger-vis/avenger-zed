@@ -35,3 +35,10 @@ FROM orders
        )
        ELSE ()
    END;
+
+CREATE TYPE Point AS STRUCT<x FLOAT64, y FLOAT64>;
+FROM one_row
+|> SELECT NEW Point {
+    x: 1,
+    y: 2
+} AS position;

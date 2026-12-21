@@ -8,25 +8,25 @@ repository = "https://github.com/avenger-vis/avenger-zed"
 
 [grammars.avenger_sql]
 repository = "https://github.com/avenger-vis/tree-sitter-avenger-sql"
-rev = "e5a93bcfb8a760b567d9543b4a5bf725b90ab205"
+rev = "1982fca7dfa7c55ad86d2537c00a3d615fb59ac7"
 
 # GoogleSQL's format strings and the values of its date, time, and range literals, which Avenger
 # SQL injects, from their directories of the same repository and revision.
 [grammars.avenger_format]
 repository = "https://github.com/avenger-vis/tree-sitter-avenger-sql"
-rev = "e5a93bcfb8a760b567d9543b4a5bf725b90ab205"
+rev = "1982fca7dfa7c55ad86d2537c00a3d615fb59ac7"
 path = "format"
 
 [grammars.avenger_datetime]
 repository = "https://github.com/avenger-vis/tree-sitter-avenger-sql"
-rev = "e5a93bcfb8a760b567d9543b4a5bf725b90ab205"
+rev = "1982fca7dfa7c55ad86d2537c00a3d615fb59ac7"
 path = "datetime"
 
 # Quarto 2's grammar of Quarto Markdown, which tree-sitter-avenger-sql vendors under its own name,
 # since Zed refuses an extension's grammar named `markdown`, the name of one that Zed builds in.
 [grammars.avenger_qmd]
 repository = "https://github.com/avenger-vis/tree-sitter-avenger-sql"
-rev = "e5a93bcfb8a760b567d9543b4a5bf725b90ab205"
+rev = "1982fca7dfa7c55ad86d2537c00a3d615fb59ac7"
 path = "qmd"
 
 # The Typst subset of avenger's labels, which Avenger SQL injects into the strings of markup.

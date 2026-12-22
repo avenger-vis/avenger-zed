@@ -43,6 +43,7 @@
   (row_pattern)
   (sample_clause)
   (struct_expr)
+  (struct_spread)
   (tuple_expr)
   (type_params)
   (unnest_source)

@@ -43,11 +43,14 @@
   (row_pattern)
   (sample_clause)
   (struct_expr)
+  (struct_pattern)
   (struct_spread)
   (tuple_expr)
+  (tuple_pattern)
   (type_params)
   (unnest_source)
   (unpivot_clause)
+  (values_row)
   (window_spec)
   (array_expr)
   (subscript_expr)
@@ -59,6 +62,12 @@
   "END" @end) @indent
 
 (pipe_case
+  "END" @end) @indent
+
+(match_expr
+  "END" @end) @indent
+
+(pipe_match
   "END" @end) @indent
 
 (subpipeline

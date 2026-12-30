@@ -28,7 +28,8 @@
     (declare_stmt)
     (import_stmt)
     (import_stylesheet_stmt)
-    (create_event_stream_stmt)
+    (create_stream_stmt)
+    (insert_stmt)
     (set_stmt)
   ] @run
   (query)
